@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TechCoreAnkieta.Ankieta"
+    BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label Text="Ankieta Oceny — TechCore 2025"
+                   FontAttributes="Bold"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Oceń sesję: 'Wprowadzenie do MAUI'"
+                   FontSize="18" />
+
+            <Label Text="Wybierz prelegenta:"
+                   FontAttributes="Bold" />
+
+            <VerticalStackLayout x:Name="PrelegenciStack" Spacing="6">
+                <RadioButton Content="Jan Kowalski" GroupName="Prelegenci" />
+                <RadioButton Content="Anna Nowak" GroupName="Prelegenci" />
+                <RadioButton Content="Piotr Zając" GroupName="Prelegenci" />
+            </VerticalStackLayout>
+
+            <Label Text="Twoja ocena:"
+                   FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto" ColumnSpacing="10" VerticalOptions="Center">
+                <Slider x:Name="SliderOcena"
+                        Minimum="1"
+                        Maximum="10"
+                        Value="5"
+                        ValueChanged="SliderOcena_ValueChanged"
+                        Grid.Column="0" />
+                <Label x:Name="LabelOcena"
+                       Text="5 / 10"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Grid.Column="1"
+                       WidthRequest="70" />
+            </Grid>
+
+            <Label Text="Twój adres e-mail (opcjonalnie)" />
+            <Entry x:Name="EntryEmail"
+                   Placeholder="np. jan@przyklad.pl"
+                   Keyboard="Email" />
+
+            <Button x:Name="ButtonWyslij"
+                    Text="Wyślij Ankietę"
+                    Clicked="ButtonWyslij_Clicked"
+                    HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
